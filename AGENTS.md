@@ -4,6 +4,7 @@
 
 **Changing the tool?** `ballerina` starts `ballerina_cli.py`. The CLI uses the Python standard library. `ballerina_mcp.py` exposes the same compiler evidence over stdio. `examples/sum.c` is the smoke-test input. `tests/test_cli.py` runs the real CLI against Clang.
 
+- Develop changes on feature branches. Open pull requests for user review. Do not merge them on the user's behalf.
 - Start with `./ballerina --help`. Each subcommand has its own `--help`.
 - Keep text output useful in a terminal. Keep successful `--json` stdout parseable as one object, without progress messages.
 - Treat `schema_version: 1` as an interface. New fields are additive. Test and document changes to existing fields or failure behavior.

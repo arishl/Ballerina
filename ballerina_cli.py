@@ -171,6 +171,13 @@ def diff_reports(old, new):
 def cli():
     parser = argparse.ArgumentParser(description=__doc__, epilog='Try: ./ballerina inspect examples/sum.c --opt 2')
     subs = parser.add_subparsers(dest='action', required=True)
+    artifact = subs.add_parser('artifact', help='find and disassemble a function in an existing object or binary')
+    artifact.add_argument('path', type=Path)
+    artifact.add_argument('query', help='function name or demangled signature')
+    artifact.add_argument('--selection', help='symbol ID from an ambiguous result')
+    benchmarks = subs.add_parser('benchmarks', help='compare two Google Benchmark JSON files')
+    benchmarks.add_argument('before', type=Path)
+    benchmarks.add_argument('after', type=Path)
     health = subs.add_parser('doctor', help='check the workspace, compiler, and database')
     health.add_argument('--workspace', default='.')
     health.add_argument('-p', '--database')
@@ -194,6 +201,14 @@ def cli():
             sub.add_argument('--before', choices=LEVELS, default='0', help='first optimization level (default: 0)')
             sub.add_argument('--after', choices=LEVELS, default='2', help='second optimization level (default: 2)')
     args = parser.parse_args()
+    if args.action == 'artifact':
+        from ballerina_artifacts import inspect_artifact
+        print(json.dumps(inspect_artifact(args.path, args.query, args.selection), indent=2))
+        return
+    if args.action == 'benchmarks':
+        from ballerina_benchmarks import compare_files
+        print(json.dumps(compare_files(args.before, args.after), indent=2))
+        return
     if args.action == 'doctor':
         print(json.dumps(doctor(args.workspace, args.database), indent=2))
         return

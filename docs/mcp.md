@@ -68,6 +68,8 @@ Ask the agent to call `doctor`. Check the workspace and the database entry count
 | --- | --- |
 | `inspect` | Set `emit=remarks` and `line` for an exact source line. Set `emit=ir` and `symbol` for one LLVM function. Omit these filters for the full report. |
 | `compare` | Compare two optimization levels. Set `full=true` to include both complete outputs with the diff. |
+| `inspect_artifact` | Search for a function in a compiled file. Select a signature to see its instruction bytes and source locations. |
+| `compare_benchmarks` | Compare two Google Benchmark JSON files inside the workspace. Check input and context warnings first. |
 | `save_baseline` | Save one function's IR. Keep the returned baseline ID. |
 | `compare_baseline` | Recompile the saved function with the same requested settings. Check `warning` before you interpret `diff`. |
 

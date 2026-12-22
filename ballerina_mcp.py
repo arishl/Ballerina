@@ -24,10 +24,26 @@ def create_server(workspace: Path, database: Optional[Path]) -> FastMCP:
         'Compiler output is evidence about code generation, not a speed measurement.'
     ))
 
-    def report(action: str, source: str, options: list[str]) -> dict[str, Any]:
-        path = (workspace / source).resolve(strict=True)
+    def workspace_file(name: str) -> Path:
+        path = (workspace / name).resolve(strict=True)
         if not path.is_relative_to(workspace) or not path.is_file():
-            raise ValueError('Select a source file inside the configured workspace.')
+            raise ValueError('Select a file inside the configured workspace.')
+        return path
+
+    @server.tool()
+    def inspect_artifact(artifact: str, query: str, selection: Optional[str] = None) -> dict[str, Any]:
+        """Find a function by C++ name in an existing ELF or Mach-O file. Choose an overload to see its bytes, addresses, and source lines. Does not run the file."""
+        from ballerina_artifacts import inspect_artifact as inspect_file
+        return inspect_file(workspace_file(artifact), query, selection)
+
+    @server.tool()
+    def compare_benchmarks(before: str, after: str) -> dict[str, Any]:
+        """Compare recorded Google Benchmark JSON reports. Check workload warnings before interpreting median wall times."""
+        from ballerina_benchmarks import compare_files
+        return compare_files(workspace_file(before), workspace_file(after))
+
+    def report(action: str, source: str, options: list[str]) -> dict[str, Any]:
+        path = workspace_file(source)
         if path.suffix.lower() not in {'.c', '.cc', '.cpp', '.cxx', '.c++'}:
             raise ValueError('Select a C or C++ translation unit.')
         command = [sys.executable, str(CLI), action, '--json', *options]

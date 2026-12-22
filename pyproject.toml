@@ -15,4 +15,4 @@ ballerina = "ballerina_cli:main"
 ballerina-mcp = "ballerina_mcp:main"
 
 [tool.setuptools]
-py-modules = ["ballerina_cli", "ballerina_mcp"]
+py-modules = ["ballerina_cli", "ballerina_mcp", "ballerina_artifacts", "ballerina_benchmarks"]

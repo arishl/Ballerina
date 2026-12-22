@@ -32,6 +32,16 @@ Use `-p` with the directory that contains `compile_commands.json`. Use only a tr
 
 Replace `src/filter.cpp` and `build` with your paths. Run `./ballerina inspect --help` for other output formats.
 
+## Inspect a built file
+
+Find a C++ function in an object file or executable. Ballerina reads the file without running it:
+
+```sh
+./ballerina artifact build/app filter
+```
+
+If several overloads match, select a signature. See [artifact and benchmark reports](docs/evidence.md) for examples.
+
 ## Ask a coding agent
 
 [Install `ballerina-mcp` and connect your agent](docs/mcp.md). Use `doctor` to check the setup. Ask about one source line, compare compiler settings, or compare a function before and after an edit.
