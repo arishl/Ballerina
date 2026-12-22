@@ -34,10 +34,10 @@ Replace `src/filter.cpp` and `build` with your paths. Run `./ballerina inspect -
 
 ## Ask a coding agent
 
-Connect Pi, Codex, or another MCP client with the [local server setup](docs/mcp.md). The server provides two tools: `inspect` and `compare`. No API key is necessary.
+[Install `ballerina-mcp` and connect your agent](docs/mcp.md). Use `doctor` to check the setup. Ask about one source line, compare compiler settings, or compare a function before and after an edit.
 
 For the example workspace, ask:
 
-> Use Ballerina to check the loop in `examples/sum.c` at `-O2`. Did Clang vectorize the loop? Show me the compiler remark.
+> Use Ballerina to check line 6 of `examples/sum.c` at `-O2`. Did Clang vectorize the loop? Show me the compiler remark.
 
-[Agent instructions](AGENTS.md) · [Compiler investigation skill](.agents/skills/inspect-compiler-output/SKILL.md)
+[Try a CMake project](docs/workflow.md) · [Agent instructions](AGENTS.md) · [Compiler investigation skill](.agents/skills/inspect-compiler-output/SKILL.md)
