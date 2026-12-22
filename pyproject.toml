@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ballerina-mcp"
+version = "0.1.0"
+description = "Inspect local Clang output from a terminal or an MCP client"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.12,<2"]
+
+[project.scripts]
+ballerina = "ballerina_cli:main"
+ballerina-mcp = "ballerina_mcp:main"
+
+[tool.setuptools]
+py-modules = ["ballerina_cli", "ballerina_mcp", "ballerina_artifacts", "ballerina_benchmarks"]
