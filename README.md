@@ -34,7 +34,9 @@ Replace `src/filter.cpp` and `build` with your paths. Run `./ballerina inspect -
 
 ## Ask a coding agent
 
-Open this repository in Pi or Codex. Try this request:
+Connect Pi, Codex, or another MCP client with the [local server setup](docs/mcp.md). The server provides two tools: `inspect` and `compare`. No API key is necessary.
+
+For the example workspace, ask:
 
 > Use Ballerina to check the loop in `examples/sum.c` at `-O2`. Did Clang vectorize the loop? Show me the compiler remark.
 
