@@ -1,4 +1,4 @@
-<img src="assets/ballerina.svg" width="80" height="80" alt="A pink ballet dancer" />
+<img src="assets/ballerina.svg" width="80" height="80" alt="Ballerina logo: a rose ribbon on charcoal" />
 
 # Ballerina
 
