@@ -27,7 +27,7 @@ class ServerTests(unittest.IsolatedAsyncioTestCase):
         async with stdio_client(params) as streams, ClientSession(*streams) as session:
             await session.initialize()
             tools = await session.list_tools()
-            self.assertEqual({tool.name for tool in tools.tools}, {'inspect', 'compare', 'doctor', 'save_baseline', 'compare_baseline'})
+            self.assertEqual({tool.name for tool in tools.tools}, {'inspect', 'compare', 'doctor', 'save_baseline', 'compare_baseline', 'inspect_artifact', 'compare_benchmarks'})
             for name in ('inspect', 'compare'):
                 result = await session.call_tool(name, {'source': 'sum.c', 'emit': 'ir'})
                 self.assertFalse(result.isError, result.content)
