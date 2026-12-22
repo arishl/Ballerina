@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Ballerina</title>
+  <desc id="desc">A rose-pink dancer balances on one toe. One arm curves above her head.</desc>
+  <rect width="128" height="128" rx="32" fill="#fff0f5"/>
+  <g fill="none" stroke="#ab3568" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M66 67 Q53 73 37 62 L17 52 M67 67 Q65 83 69 96 L67 109"/>
+    <path d="M66 67 Q66 55 77 47 M75 48 Q59 49 47 37 M77 47 Q93 39 91 27 Q90 20 82 18"/>
+  </g>
+  <path d="M64 58 Q70 61 73 61 Q79 70 88 74 Q68 80 51 67 Q59 65 64 58Z" fill="#e57aa5"/>
+  <g fill="#ab3568"><circle cx="77" cy="36" r="7"/><circle cx="71" cy="29" r="3.6"/></g>
+</svg>

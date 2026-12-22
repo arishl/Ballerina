@@ -1,0 +1,41 @@
+<img src="assets/ballerina.svg" width="80" height="80" alt="A pink ballet dancer" />
+
+# Ballerina
+
+See the assembly code that Clang produces from C or C++. Use Ballerina in a terminal or with a coding agent.
+
+## Try the example
+
+Use Python 3.8 or later on macOS or Linux. Make sure `clang` is on your `PATH`.
+
+From the repository root, show the assembly code for the `sum` function:
+
+```sh
+./ballerina inspect examples/sum.c --opt 2
+```
+
+Compare the assembly code at two optimization levels:
+
+```sh
+./ballerina compare examples/sum.c --before 0 --after 2
+```
+
+The output shows which lines changed. It does not show which version is faster.
+
+## Use your build settings
+
+Use `-p` with the directory that contains `compile_commands.json`. Use only a trusted file. It selects the compiler that Ballerina runs.
+
+```sh
+./ballerina inspect src/filter.cpp -p build
+```
+
+Replace `src/filter.cpp` and `build` with your paths. Run `./ballerina inspect --help` for other output formats.
+
+## Ask a coding agent
+
+Open this repository in Pi or Codex. Try this request:
+
+> Use Ballerina to check the loop in `examples/sum.c` at `-O2`. Did Clang vectorize the loop? Show me the compiler remark.
+
+[Agent instructions](AGENTS.md) · [Compiler investigation skill](.agents/skills/inspect-compiler-output/SKILL.md)
